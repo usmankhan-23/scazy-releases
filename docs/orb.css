@@ -1,0 +1,33 @@
+/* Pearl Orb, copied from app/src/ui/scazy-ui.css (idle state only). */
+.sz-logo{position:relative;display:inline-block;flex:none;--lvl:0}
+:root, [data-finish="pearl"] {
+  --sz-a: #f3dcb8; --sz-b: #efc3cf; --sz-c: #c4d5ee; --sz-d: #e7cf9f;
+  --sz-wave-a: #c09a5e; --sz-wave-b: #8f9cc4;
+  --orb-base: radial-gradient(circle at 36% 30%, #fffdf9, #f3eadc 38%, #dccbb2 72%, #b6a185);
+  --orb-light: conic-gradient(from 90deg, #ffd3e0, #cfe0ff 22%, #dcfff0 42%, #fff0c4 62%, #f0d0ff 82%, #ffd3e0);
+  --orb-light-2: conic-gradient(from 250deg, transparent, #ffe3b8 20%, transparent 40%, #c9dcff 65%, transparent 85%);
+  --orb-light-op: .8; --orb-blend: multiply; --orb-light-inset: 6%;
+  --orb-caustic: rgba(255,252,245,.95); --orb-rim: rgba(255,255,255,.7); --orb-glow: #e9cfa4;
+  --orb-drop: rgba(110, 85, 50, .28);
+}
+.sz-orb-wrap { position: absolute; inset: 0; }
+.sz-orb-halo, .sz-orb-sphere, .sz-orb-light, .sz-orb-shine, .sz-orb-arc { position: absolute; border-radius: 50%; }
+.sz-orb-halo { inset: 6%; background: radial-gradient(circle, var(--orb-glow), transparent 70%); opacity: .4; }
+/* The sphere itself wobbles like a drop of liquid; the light inside flows in two currents. */
+.sz-orb-sphere { inset: 14%; overflow: hidden; background: var(--orb-base); isolation: isolate;
+  box-shadow: 0 calc(var(--s) * .06) calc(var(--s) * .14) calc(var(--s) * -.03) var(--orb-drop);
+  animation: sz-liquid 6s ease-in-out infinite; }
+.sz-orb-light { inset: var(--orb-light-inset); background: var(--orb-light); opacity: var(--orb-light-op); mix-blend-mode: var(--orb-blend); filter: blur(calc(var(--s) * .05)); animation: sz-morph 5s ease-in-out infinite, sz-spin 10s linear infinite; will-change: transform; }
+.sz-orb-light.two { inset: 18%; background: var(--orb-light-2); opacity: .9; mix-blend-mode: normal; animation: sz-morph 4s ease-in-out infinite reverse, sz-spin 7s linear infinite reverse; }
+.sz-orb-shine { inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 36% 22% at 36% 22%, rgba(255,255,255,.95), rgba(255,255,255,.25) 55%, transparent 75%),
+              radial-gradient(ellipse 50% 20% at 55% 88%, var(--orb-caustic), transparent 72%);
+  box-shadow: inset 0 0 0 1px var(--orb-rim), inset 0 calc(var(--s) * -.07) calc(var(--s) * .12) rgba(60,40,20,.22), inset 0 calc(var(--s) * .03) calc(var(--s) * .05) rgba(255,255,255,.35);
+  animation: sz-sway 6s ease-in-out infinite; }
+.sz-orb-arc { inset: 2%; opacity: 0; background: conic-gradient(from 0deg, transparent 0 60%, var(--sz-wave-a) 84%, var(--sz-wave-b) 89%, transparent 90%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); }
+@keyframes sz-breathe { 50% { opacity: .55; transform: scale(1.08); } }
+@keyframes sz-spin { to { rotate: 360deg; } }
+@keyframes sz-morph { 0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; } 25% { border-radius: 60% 40% 56% 44% / 46% 60% 40% 54%; } 50% { border-radius: 42% 58% 45% 55% / 57% 43% 57% 43%; } 75% { border-radius: 54% 46% 38% 62% / 44% 53% 47% 56%; } }
+@keyframes sz-liquid { 0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; transform: scale(1, 1); } 20% { border-radius: 53% 47% 49% 51% / 48% 53% 47% 52%; transform: scale(1.025, .975); } 45% { border-radius: 47% 53% 52% 48% / 53% 47% 53% 47%; transform: scale(.98, 1.02); } 70% { border-radius: 51% 49% 46% 54% / 49% 51% 49% 51%; transform: scale(1.015, .99); } }
+@keyframes sz-sway { 0%, 100% { translate: 0 0; } 50% { translate: 2% -1.5%; } }
+@media (prefers-reduced-motion: reduce){.sz-orb-sphere,.sz-orb-light,.sz-orb-shine,.sz-orb-halo{animation:none!important}}

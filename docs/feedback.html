@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scazy feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="orb.css"><link rel="stylesheet" href="style.css">
+</head><body><div class="wrap">
+<nav><a class="brand" href="index.html"><span>sc<i>azy</i></span></a><div class="navlinks"><a href="index.html">Home</a></div></nav>
+<section style="padding-top:24px">
+  <h2>How is <i>Scazy</i> for you?</h2>
+  <p class="sub">Be honest, it helps more than being nice. Takes about a minute. No account needed.</p>
+  <form class="fb" id="fb">
+    <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off">
+    <div class="q" style="display:grid;gap:8px"><b>Overall, how much do you like it?</b>
+      <div class="stars"><input type="radio" id="s5" name="rating" value="5"><label for="s5">★</label><input type="radio" id="s4" name="rating" value="4"><label for="s4">★</label><input type="radio" id="s3" name="rating" value="3"><label for="s3">★</label><input type="radio" id="s2" name="rating" value="2"><label for="s2">★</label><input type="radio" id="s1" name="rating" value="1"><label for="s1">★</label></div></div>
+    <label class="q">What do you like? <small>Anything that felt good or useful.</small><textarea name="likes"></textarea></label>
+    <label class="q">What do you dislike or what went wrong? <small>Wrong words, slow, crashed, confusing. Tell us the app you were typing in.</small><textarea name="dislikes"></textarea></label>
+    <label class="q">What should we add next? <small>Your wish list.</small><textarea name="wants"></textarea></label>
+    <label class="q">How would you use it most?
+      <select name="usage"><option value="">Choose one</option><option>University work and assignments</option><option>WhatsApp and messaging</option><option>Email</option><option>Writing documents</option><option>Coding or technical work</option><option>Something else</option></select></label>
+    <label class="q">Which languages did you speak?
+      <select name="lang"><option value="">Choose one</option><option>Mostly Urdu</option><option>Mostly English</option><option>Both mixed together</option><option>Roman Urdu</option></select></label>
+    <label class="q">Would you recommend it to a friend?
+      <select name="nps"><option value="">Choose one</option><option>Definitely</option><option>Probably</option><option>Not sure</option><option>Probably not</option></select></label>
+    <label class="q">Your name or email <small>Optional. Only if you are happy for us to follow up.</small><input type="text" name="contact"></label>
+    <label class="q">Scazy version <small>Filled in automatically when you open this from the app.</small><input type="text" name="version" id="version"></label>
+    <button class="btn" type="submit" id="send">Send feedback</button>
+    <p id="msg"></p>
+  </form>
+</section></div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var c=window.SCAZY||{},q=new URLSearchParams(location.search);
+  var f=document.getElementById('fb'),msg=document.getElementById('msg');
+  document.getElementById('version').value=q.get('v')||'';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f); if(d.get('botcheck')) return;
+    var o={}; d.forEach(function(v,k){ if(k!=='botcheck') o[k]=v; });
+    o.os=q.get('os')||navigator.platform; o.page_lang=navigator.language;
+    if(!o.rating&&!o.likes&&!o.dislikes&&!o.wants){msg.textContent='Please write or rate something first.';return;}
+    if(c.web3formsKey){
+      document.getElementById('send').disabled=true; msg.textContent='Sending…';
+      o.access_key=c.web3formsKey; o.subject='Scazy feedback: '+(o.rating||'?')+' stars'; o.from_name='Scazy feedback form';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+        .then(function(r){return r.json();}).then(function(j){
+          if(j.success){f.reset();msg.textContent='Thank you! Your feedback reached us.';}
+          else throw new Error(j.message);
+        }).catch(function(){document.getElementById('send').disabled=false;msg.textContent='Could not send. Please try again in a moment.';});
+    } else if(c.fallbackEmail){
+      var body=Object.keys(o).map(function(k){return k+': '+o[k];}).join('\n');
+      location.href='mailto:'+c.fallbackEmail+'?subject='+encodeURIComponent('Scazy feedback')+'&body='+encodeURIComponent(body);
+    } else { msg.textContent='Feedback is not switched on yet (no form key set in site/config.js).'; }
+  });
+})();
+</script></body></html>
