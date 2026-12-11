@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Scazy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="orb.css"><link rel="stylesheet" href="style.css">
+<style>.doc{max-width:680px;margin:0 auto;padding-bottom:40px}.doc h3{margin:28px 0 6px}.doc p,.doc li{color:#3b3832}.doc code{background:#f1ede5;padding:1px 6px;border-radius:6px}.mock{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:10px 0 4px;font-size:15px}.mock b{display:block;font-size:17px;margin-bottom:6px}.mock .fake{display:inline-block;background:#1c1b19;color:#fff;border-radius:8px;padding:5px 14px;font-size:14px;margin-top:8px}.mock u{color:#2a5db0}</style>
+</head><body><div class="wrap">
+<nav><a class="brand" href="index.html"><span>sc<i>azy</i></span></a><div class="navlinks"><a href="index.html">Home</a><a href="install.html">Install</a><a href="privacy.html">Privacy</a><a href="feedback.html">Feedback</a></div></nav>
+<section style="padding-top:24px"><div class="doc">
+<h2>Install Scazy in <i>two minutes</i></h2>
+<p class="sub">Windows 10 or 11. 8 GB RAM or more recommended. About 1 GB of free disk space.</p>
+<div class="cta" style="margin-bottom:24px"><a class="btn" data-download href="#">Download Scazy <span data-version></span></a></div>
+<h3>1. Run the installer</h3>
+<p>Open the file you downloaded, <code>Scazy_..._x64-setup.exe</code>.</p>
+<h3>2. If Windows shows a blue screen</h3>
+<p>Scazy is new and not code-signed yet, so Windows SmartScreen warns about it. This is normal for small new apps. Do this:</p>
+<div class="mock"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognised app from starting.<br><u>More info</u></div>
+<p>Click <b>More info</b>.</p>
+<div class="mock"><b>Windows protected your PC</b>App: Scazy_setup.exe<br>Publisher: Unknown publisher<br><span class="fake">Run anyway</span></div>
+<p>Then click <b>Run anyway</b>.</p>
+<h3>3. First start</h3>
+<p>Scazy downloads its speech model once (about 600 MB), so keep the internet on. Pick your microphone when asked. Look for the orb in the system tray, near the clock.</p>
+<h3>4. Use it</h3>
+<p>Click in any text box. Hold <b>Right Alt</b>, talk, let go. Your words appear.</p>
+<h3>Check your download (optional)</h3>
+<p>Each release lists a <code>SHA256SUMS.txt</code> on the <a href="https://github.com/usmankhan-23/scazy-releases/releases">releases page</a>. In PowerShell run <code>Get-FileHash .\Scazy_..._x64-setup.exe</code> and compare the result.</p>
+<h3>Uninstall</h3>
+<p>Settings, Apps, Installed apps, Scazy, Uninstall.</p>
+<h3>Trouble?</h3>
+<p>No text appears? Check that the microphone is allowed: Settings, Privacy and security, Microphone. Still stuck, tell us on the <a href="feedback.html">feedback page</a>.</p>
+</div></section>
+<footer>© Scazy · Made in Pakistan · <a href="privacy.html">Privacy</a> · <a href="install.html">Install guide</a> · <a href="feedback.html">Feedback</a></footer></div><script src="config.js"></script><script src="main.js"></script></body></html>
