@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Get Scazy Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="orb.css"><link rel="stylesheet" href="style.css">
+</head><body><div class="wrap">
+<nav><a class="brand" href="index.html"><span>sc<i>azy</i></span></a><div class="navlinks"><a href="index.html">Home</a></div></nav>
+<section style="padding-top:24px">
+  <h2>Get <i>Scazy</i> Pro</h2>
+  <p class="sub">Unlimited words, AI cleanup, output in Urdu, English, mixed or Roman Urdu, and assistant mode. Everything still runs on your own computer.</p>
+  <form class="fb" id="fb">
+    <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off">
+    <label class="q">1. Choose a plan
+      <select name="plan" id="plan" required></select></label>
+    <div class="q"><b>2. Send the amount on NayaPay</b>
+      <small id="payto">Payments aren't open yet.</small></div>
+    <label class="q">3. NayaPay transaction ID <small>From the payment receipt. Letters and numbers only.</small>
+      <input type="text" name="txid" id="txid" required maxlength="40" pattern="[A-Za-z0-9]{4,40}" autocomplete="off"></label>
+    <label class="q">Your name <small>Shown on your license.</small>
+      <input type="text" name="name" required maxlength="60"></label>
+    <label class="q">Email <small>Your key is sent here.</small>
+      <input type="email" name="email" required maxlength="120"></label>
+    <label class="q">Device code <small>Filled in when you open this from Scazy (Plan page). Your key works on this computer only.</small>
+      <input type="text" name="device" id="device" required pattern="[0-9A-Za-z]{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}" autocomplete="off"></label>
+    <p class="sub" style="font-size:13px">Never send card numbers, passwords or your NayaPay PIN. We only need the transaction ID. Keys are checked and sent by hand, usually within a day.</p>
+    <button class="btn" type="submit" id="send">Send payment details</button>
+    <p id="msg"></p>
+  </form>
+</section></div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var c=window.SCAZY||{},q=new URLSearchParams(location.search);
+  var f=document.getElementById('fb'),msg=document.getElementById('msg'),sel=document.getElementById('plan');
+  var plans=c.plans||[];
+  plans.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.label+' (Rs '+p.price.toLocaleString('en-PK')+')';sel.appendChild(o);});
+  if(q.get('plan')) sel.value=q.get('plan');
+  var dev=(q.get('device')||'').toUpperCase();
+  if(/^[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(dev)) document.getElementById('device').value=dev;
+  var open=!!(c.nayapayId&&c.web3formsKey);
+  function payto(){
+    var p=plans.filter(function(x){return x.id===sel.value;})[0];
+    document.getElementById('payto').textContent=open&&p?('Send Rs '+p.price.toLocaleString('en-PK')+' to NayaPay '+c.nayapayId+(c.nayapayName?' ('+c.nayapayName+')':'')+'.'):'Payments aren\u2019t open yet.';
+  }
+  sel.addEventListener('change',payto); payto();
+  if(!open){document.getElementById('send').disabled=true;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f); if(d.get('botcheck')||!open) return;
+    var p=plans.filter(function(x){return x.id===d.get('plan');})[0]; if(!p) return;
+    // Only these fields go out: no card data, nothing else.
+    var o={access_key:c.web3formsKey,from_name:'Scazy Pro request',
+      subject:'Scazy Pro: '+p.label+', Rs '+p.price+', tx '+d.get('txid'),
+      plan:p.label,amount:'Rs '+p.price,days:String(p.days),txid:String(d.get('txid')).trim(),
+      name:String(d.get('name')).trim(),email:String(d.get('email')).trim(),device:String(d.get('device')).trim().toUpperCase(),
+      how_to_issue:'1) Check this transaction in your NayaPay app. 2) Run: scazy-license issue --keys D:\\scazy-keys 3) Paste device, name, days and transaction ID at the prompts (never into the command). 4) Email the key to the buyer.'};
+    document.getElementById('send').disabled=true; msg.textContent='Sending\u2026';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j.success){f.reset();msg.textContent='Sent. You\u2019ll get your key by email once the payment is checked.';}
+        else throw new Error(j.message);
+      }).catch(function(){document.getElementById('send').disabled=false;msg.textContent='Could not send. Please try again in a moment.';});
+  });
+})();
+</script></body></html>
