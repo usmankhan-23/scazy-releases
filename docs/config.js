@@ -2,7 +2,7 @@
 window.SCAZY = {
   // Installer link. Pre-releases are skipped by /releases/latest, so beta builds link the tag directly.
   downloadUrl: "https://github.com/usmankhan-23/scazy-releases/releases/latest/download/Scazy-setup.exe",
-  version: "v0.10.0 beta",
+  version: "v0.10.1 beta",
   // Free key from https://web3forms.com (enter your email, they send the key). Leave empty to use the mailto fallback.
   web3formsKey: "",
   // Where feedback is emailed if there is no key yet.
