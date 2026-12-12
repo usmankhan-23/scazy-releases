@@ -49,10 +49,13 @@
           if(j.success){f.reset();msg.textContent='Thank you! Your feedback reached us.';}
           else throw new Error(j.message);
         }).catch(function(){document.getElementById('send').disabled=false;msg.textContent='Could not send. Please try again in a moment.';});
+    } else if(c.whatsapp){
+      var text='Scazy feedback\n'+Object.keys(o).filter(function(k){return o[k];}).map(function(k){return k+': '+o[k];}).join('\n');
+      location.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(text);
     } else if(c.fallbackEmail){
       var body=Object.keys(o).map(function(k){return k+': '+o[k];}).join('\n');
       location.href='mailto:'+c.fallbackEmail+'?subject='+encodeURIComponent('Scazy feedback')+'&body='+encodeURIComponent(body);
-    } else { msg.textContent='Feedback is not switched on yet (no form key set in site/config.js).'; }
+    } else { msg.textContent='Feedback is not switched on yet.'; }
   });
 })();
 </script></body></html>
