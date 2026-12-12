@@ -7,10 +7,11 @@ window.SCAZY = {
   web3formsKey: "",
   // Where feedback is emailed if there is no key yet.
   fallbackEmail: "",
-  // Pro payments (upgrade.html). NayaPay ID or phone number buyers send money to,
-  // and the name they should see on it. Leave empty to hide the payment form.
-  nayapayId: "",
-  nayapayName: "",
+  // Pro payments (upgrade.html): buyers pay on NayaPay, then send the receipt on
+  // WhatsApp. Feedback also goes to WhatsApp while web3formsKey is empty.
+  whatsapp: "923209442741",
+  nayapayId: "+92 320 9442741",
+  nayapayName: "Muhammad Usman Khan",
   // Prices in rupees and days of Pro, docs/PLANS.md.
   plans: [
     { id: "month", label: "1 month", price: 299, days: 30 },
