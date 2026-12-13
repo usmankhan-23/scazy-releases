@@ -1,7 +1,14 @@
 (function(){
   var c=window.SCAZY||{};
   document.querySelectorAll('[data-download]').forEach(function(a){a.href=c.downloadUrl;});
-  document.querySelectorAll('[data-version]').forEach(function(n){n.textContent='('+(c.version||'')+')';});
+  function showVersion(v){document.querySelectorAll('[data-version]').forEach(function(n){n.textContent='('+v+')';});}
+  showVersion(c.version||'');
+  // Always show the newest published version: ask GitHub for the latest release tag.
+  // Falls back to the version in config.js if the request fails or is rate limited.
+  try{fetch('https://api.github.com/repos/usmankhan-23/scazy-releases/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){var t=j&&j.tag_name;if(t&&/^v?\d+\.\d+\.\d+$/.test(t))showVersion(t.charAt(0)==='v'?t:'v'+t);})
+    .catch(function(){});}catch(e){}
 
   // Demo: types a mixed Urdu/English sentence while the bar "listens".
   var lines=["میں کل meeting میں تھوڑا late آؤں گا، please agenda بھیج دیں۔","Hi sir, assignment کی deadline کب تک ہے؟","Let's catch up tomorrow, شام کو چائے پر ملتے ہیں۔"];
