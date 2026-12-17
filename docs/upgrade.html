@@ -10,7 +10,7 @@
 <nav><a class="brand" href="index.html"><span>sc<i>azy</i></span></a><div class="navlinks"><a href="index.html">Home</a></div></nav>
 <section style="padding-top:24px">
   <h2>Get <i>Scazy</i> Pro</h2>
-  <p class="sub">Every feature is free. Pro just removes the 3,000 words a week limit. Everything still runs on your own computer.</p>
+  <p class="sub">Every feature is free. Free gives 1,000 fast words a month, Pro 15,000 and Pro Max 30,000. When fast words run out, Scazy keeps working offline on your own computer.</p>
   <form class="fb" id="fb">
     <label class="q">1. Choose a plan
       <select name="plan" id="plan" required></select></label>
@@ -38,7 +38,7 @@
     e.preventDefault();
     var p=plan(); if(!p||!c.whatsapp) return;
     var d=document.getElementById('device').value.trim().toUpperCase();
-    var text='Assalam o Alaikum! I want Scazy Pro: '+p.label+' (Rs '+p.price+').\nDevice code: '+d+'\nMy NayaPay receipt is attached.';
+    var text='Assalam o Alaikum! I want Scazy: '+p.label+' (Rs '+p.price+').\nDevice code: '+d+'\nMy NayaPay receipt is attached.';
     location.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(text);
   });
 })();
