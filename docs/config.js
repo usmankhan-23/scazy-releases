@@ -15,11 +15,11 @@ window.SCAZY = {
   nayapayName: "Muhammad Usman Khan",
   // Prices in rupees and days of Pro, docs/PLANS.md.
   plans: [
-    { id: "month", label: "Pro, 1 month · 15,000 words a month", price: 399, days: 30 },
-    { id: "semester", label: "Pro, semester (4 months)", price: 1599, days: 120 },
-    { id: "year", label: "Pro, 1 year", price: 3499, days: 365 },
-    { id: "max_month", label: "Pro Max, 1 month · 30,000 words a month", price: 599, days: 30 },
-    { id: "max_semester", label: "Pro Max, semester (4 months)", price: 2399, days: 120 },
-    { id: "max_year", label: "Pro Max, 1 year", price: 5299, days: 365 }
+    { id: "month", label: "Pro, 1 month · 15,000 words + 2.5 h notes a month", price: 500, days: 30 },
+    { id: "semester", label: "Pro, semester (4 months)", price: 1800, days: 120 },
+    { id: "year", label: "Pro, 1 year", price: 5400, days: 365 },
+    { id: "max_month", label: "Pro Max, 1 month · 30,000 words + 6 h notes a month", price: 1000, days: 30 },
+    { id: "max_semester", label: "Pro Max, semester (4 months)", price: 3600, days: 120 },
+    { id: "max_year", label: "Pro Max, 1 year", price: 10800, days: 365 }
   ]
 };
